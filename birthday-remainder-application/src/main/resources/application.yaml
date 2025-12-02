@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: birthday-remainder-application
+  datasource:
+    url: jdbc:postgresql://localhost:5432/birthdayRemainderDB
+    username: postgres
+    password: 258046
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+
+
+server:
+  port: 8080
+  servlet:
+    context-path: /birthday-remainder
