@@ -2,7 +2,7 @@ spring:
   application:
     name: birthday-remainder-application
   datasource:
-    url: jdbc:postgresql://localhost:5432/birthdayRemainderDB
+    url: jdbc:postgresql://localhost:5432/birthdayremainderdb
     username: postgres
     password: 258046
   jpa:
