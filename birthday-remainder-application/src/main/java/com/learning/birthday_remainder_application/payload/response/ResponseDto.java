@@ -1,19 +1,17 @@
 package com.learning.birthday_remainder_application.payload.response;
 
 import lombok.*;
-import org.springframework.http.HttpStatus;
 
 import java.util.UUID;
 
-@Getter
-@Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Getter
+@Setter
 @Builder
-
-public class UserResponse{
+public class ResponseDto {
 
     private UUID id;
     private String name;
-    private String email;
+    private String message;
 }

@@ -12,7 +12,7 @@ import java.util.UUID;
 @Setter
 @Builder
 @Entity(
-        name = "notificationLogs"
+        name = "notification_logs"
 )
 public class NotificationLog {
 
@@ -20,16 +20,19 @@ public class NotificationLog {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "birthday_id", nullable = false)
     private Birthday birthday;
 
+    @Column(name ="notificationYear", nullable = false)
+    private Integer notificationYear;
+
     @Column(name = "status", nullable = false)
-    private String status;
+    private String status; // SENT, FAILED
 
     @Column(name = "sent_at")
     private LocalDateTime sentAt;

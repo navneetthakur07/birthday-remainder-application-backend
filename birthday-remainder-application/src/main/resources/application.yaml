@@ -18,3 +18,11 @@ server:
   port: 8080
   servlet:
     context-path: /birthday-remainder
+
+jwt:
+  secret: 9c0b9e4b7f2d4c3e9a6b8d1f7a4c5e2b9c8d7e6f5a4b3c2d1e0f9a8b7c6d
+  expiration: 86400000 # 24 hours in ms
+
+logging:
+  level:
+    org.springframework.security: DEBUG
