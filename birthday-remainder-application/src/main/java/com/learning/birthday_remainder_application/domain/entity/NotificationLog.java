@@ -14,6 +14,16 @@ import java.util.UUID;
 @Entity(
         name = "notification_logs"
 )
+/*
+ * Why unique constraints is used
+ * Add a unique constraint to enforce idempotency at DB level.
+ * This prevents duplicate emails even if scheduler runs twice.
+ */
+@Table(
+        uniqueConstraints = @UniqueConstraint(
+                columnNames = {"birthday_id","notificationYear"}
+        )
+)
 public class NotificationLog {
 
     @Id
@@ -29,11 +39,11 @@ public class NotificationLog {
     private Birthday birthday;
 
     @Column(name ="notificationYear", nullable = false)
-    private Integer notificationYear;
+    private Integer notificationYear; // ensures one reminder per year
 
     @Column(name = "status", nullable = false)
     private String status; // SENT, FAILED
 
     @Column(name = "sent_at")
-    private LocalDateTime sentAt;
+    private LocalDateTime sentAt; // Audit trail
 }
