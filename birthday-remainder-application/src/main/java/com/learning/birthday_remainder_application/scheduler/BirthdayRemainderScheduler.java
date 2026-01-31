@@ -6,13 +6,11 @@ import com.learning.birthday_remainder_application.domain.entity.User;
 import com.learning.birthday_remainder_application.domain.repository.IBirthdayRepository;
 import com.learning.birthday_remainder_application.domain.repository.INotificationLogRepository;
 import com.learning.birthday_remainder_application.domain.repository.IUserRepository;
-import com.learning.birthday_remainder_application.enumm.NotificationStatus;
 import com.learning.birthday_remainder_application.service.MailService;
 import jakarta.transaction.Transactional;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -102,8 +100,5 @@ public class BirthdayRemainderScheduler {
             );
         }
     }
-
-
-
-
+    
 }

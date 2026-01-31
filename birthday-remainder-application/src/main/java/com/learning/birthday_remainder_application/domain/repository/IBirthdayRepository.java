@@ -7,10 +7,10 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface IBirthdayRepository extends JpaRepository<Birthday, UUID> {
-    List<Birthday> findByUserId(UUID userId);
 
     @Query("""
             Select b
@@ -23,4 +23,8 @@ public interface IBirthdayRepository extends JpaRepository<Birthday, UUID> {
             @Param("month") int month,
             @Param("day") int day
     );
+
+    List<Birthday> findByUserId(UUID userId);
+
+    Optional<Birthday> findByIdAndUserId(UUID id, UUID userId);
 }
